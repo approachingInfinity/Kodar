@@ -1,12 +1,27 @@
-﻿// Kodar.cpp : Defines the entry point for the application.
-//
-
-#include "Kodar.h"
-
-using namespace std;
+﻿#include <iostream>
+#include "Scanner.hpp"
 
 int main()
 {
-	cout << "Hello CMake." << endl;
-	return 0;
+    std::string source = R"(
+        var x = 10;
+        var y = 20.5;
+        print x + y;
+    )";
+
+    ToyInterpreter::Scanner scanner(source);
+
+    const auto& tokens = scanner.scanTokens();
+
+    for (const auto& token : tokens)
+    {
+        std::cout << token.lexeme
+            << " | "
+            << static_cast<int>(token.type)
+            << " | "
+            << token.line
+            << '\n';
+    }
+
+    return 0;
 }

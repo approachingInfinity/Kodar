@@ -1,12 +1,8 @@
-﻿# CMakeList.txt : CMake project for Kodar, include source and define
-# project specific logic here.
-#
+﻿add_executable(Kodar
+    "Kodar.cpp"
+    "Kodar.h"
+    "../Scanner/Scanner.cpp"
+    "../Scanner/Token.cpp"
+)
 
-# Add source to this project's executable.
-add_executable (Kodar "Kodar.cpp" "Kodar.h")
-
-if (CMAKE_VERSION VERSION_GREATER 3.12)
-  set_property(TARGET Kodar PROPERTY CXX_STANDARD 20)
-endif()
-
-# TODO: Add tests and install targets if needed.
+target_include_directories(Kodar PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../Scanner")
