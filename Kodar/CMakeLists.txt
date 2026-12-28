@@ -6,3 +6,4 @@
 )
 
 target_include_directories(Kodar PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../Scanner")
+target_compile_features(Kodar PRIVATE cxx_std_20)
